@@ -3,52 +3,14 @@ import Home from "./Components/Home";
 import Skills from "./Components/Skills";
 import Contact from "./Components/Contact";
 import "./App.css";
-import { useEffect, useState } from "react";
+import useScrollProgress from "./Hooks/useScrollProgress";
+import useNavVisibility from "./Hooks/useNavVisibility";
+import useSectionFade from "./Hooks/useSectionFade";
 
 function App() {
-    const [scrollProgress, setScrollProgress] = useState(0);
-    const [isNavVisible, setIsNavVisible] = useState(true);
-
-    useEffect(() => {
-        const updateScrollProgress = () => {
-            const scrollableHeight =
-                document.documentElement.scrollHeight - window.innerHeight;
-            setScrollProgress(
-                scrollableHeight > 0
-                    ? Math.min(window.scrollY / scrollableHeight, 1)
-                    : 0,
-            );
-        };
-
-        updateScrollProgress();
-        window.addEventListener("scroll", updateScrollProgress, { passive: true });
-        window.addEventListener("resize", updateScrollProgress);
-
-        return () => {
-            window.removeEventListener("scroll", updateScrollProgress);
-            window.removeEventListener("resize", updateScrollProgress);
-        };
-    }, []);
-
-    useEffect(() => {
-        let lastScrollY = window.scrollY;
-
-        const updateNavVisibility = () => {
-            const currentScrollY = window.scrollY;
-            const scrollDifference = currentScrollY - lastScrollY;
-
-            if (currentScrollY <= 10) {
-                setIsNavVisible(true);
-                lastScrollY = currentScrollY;
-            } else if (Math.abs(scrollDifference) > 4) {
-                setIsNavVisible(scrollDifference < 0);
-                lastScrollY = currentScrollY;
-            }
-        };
-
-        window.addEventListener("scroll", updateNavVisibility, { passive: true });
-        return () => window.removeEventListener("scroll", updateNavVisibility);
-    }, []);
+    const scrollProgress = useScrollProgress();
+    const isNavVisible = useNavVisibility();
+    useSectionFade();
 
     const interpolateColor = (start, end) =>
         start
@@ -77,13 +39,13 @@ function App() {
                     backgroundImage: `radial-gradient(circle, #${topColor}, #${bottomColor})`,
                 }}
             >
-                <section id="Home" className="flex-col md:flex-row-reverse">
+                <section id="Home" className="opacity-0 flex-col md:flex-row-reverse">
                     <Home />
                 </section>
-                <section id="Skills" className="w-full m-0 p-0">
+                <section id="Skills" className="opacity-0 w-full m-0 p-0">
                     <Skills />
                 </section>
-                <section id="Contact">
+                <section id="Contact" className="opacity-0">
                     <Contact />
                 </section>
                 <footer className="md:h-16">

@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 
 function App() {
     const [scrollProgress, setScrollProgress] = useState(0);
+    const [isNavVisible, setIsNavVisible] = useState(true);
 
     useEffect(() => {
         const updateScrollProgress = () => {
@@ -29,6 +30,26 @@ function App() {
         };
     }, []);
 
+    useEffect(() => {
+        let lastScrollY = window.scrollY;
+
+        const updateNavVisibility = () => {
+            const currentScrollY = window.scrollY;
+            const scrollDifference = currentScrollY - lastScrollY;
+
+            if (currentScrollY <= 10) {
+                setIsNavVisible(true);
+                lastScrollY = currentScrollY;
+            } else if (Math.abs(scrollDifference) > 4) {
+                setIsNavVisible(scrollDifference < 0);
+                lastScrollY = currentScrollY;
+            }
+        };
+
+        window.addEventListener("scroll", updateNavVisibility, { passive: true });
+        return () => window.removeEventListener("scroll", updateNavVisibility);
+    }, []);
+
     const interpolateColor = (start, end) =>
         start
             .map((channel, index) =>
@@ -42,7 +63,14 @@ function App() {
 
     return (
         <>
-            <NavBar />
+            <div
+                className="fixed left-0 top-0 z-50 w-full transition-transform duration-300"
+                style={{
+                    transform: isNavVisible ? "translateY(0)" : "translateY(-100%)",
+                }}
+            >
+                <NavBar />
+            </div>
             <main
                 className="h-fit w-full pt-15 flex flex-col content-center"
                 style={{

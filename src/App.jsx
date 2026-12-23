@@ -3,12 +3,52 @@ import Home from "./Components/Home";
 import Skills from "./Components/Skills";
 import Contact from "./Components/Contact";
 import "./App.css";
+import { useEffect, useState } from "react";
 
 function App() {
+    const [scrollProgress, setScrollProgress] = useState(0);
+
+    useEffect(() => {
+        const updateScrollProgress = () => {
+            const scrollableHeight =
+                document.documentElement.scrollHeight - window.innerHeight;
+            setScrollProgress(
+                scrollableHeight > 0
+                    ? Math.min(window.scrollY / scrollableHeight, 1)
+                    : 0,
+            );
+        };
+
+        updateScrollProgress();
+        window.addEventListener("scroll", updateScrollProgress, { passive: true });
+        window.addEventListener("resize", updateScrollProgress);
+
+        return () => {
+            window.removeEventListener("scroll", updateScrollProgress);
+            window.removeEventListener("resize", updateScrollProgress);
+        };
+    }, []);
+
+    const interpolateColor = (start, end) =>
+        start
+            .map((channel, index) =>
+                Math.round(channel + (end[index] - channel) * scrollProgress)
+                    .toString(16)
+                    .padStart(2, "0"),
+            )
+            .join("");
+    const topColor = interpolateColor([8, 145, 178], [8, 47, 73]);
+    const bottomColor = interpolateColor([6, 182, 212], [12, 74, 110]);
+
     return (
         <>
             <NavBar />
-            <main className="bg-radial from-cyan-600 to-cyan-500 h-fit w-full pt-15 flex flex-col content-center">
+            <main
+                className="h-fit w-full pt-15 flex flex-col content-center"
+                style={{
+                    backgroundImage: `radial-gradient(circle, #${topColor}, #${bottomColor})`,
+                }}
+            >
                 <section id="Home" className="flex-col md:flex-row-reverse">
                     <Home />
                 </section>

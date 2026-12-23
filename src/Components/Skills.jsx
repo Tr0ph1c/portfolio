@@ -59,8 +59,9 @@ const Skills = () => {
     ];
 
     return (
+        // old bg col: bg-radial from-cyan-800 to-cyan-700
         <div
-            className="bg-radial from-cyan-800 to-cyan-700 drop-shadow-lg/100
+            className="drop-shadow-lg/100
     flex flex-col justify-center content-center text-center
     w-full h-full pt-5
     sm:pt-18"

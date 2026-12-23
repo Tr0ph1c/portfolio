@@ -1,7 +1,7 @@
 import ContactButton from "./ContactButton";
 
 import Discord from "/assets/Discord.svg";
-import Whatsapp from "/assets/Whatsapp.svg";
+// import Whatsapp from "/assets/Whatsapp.svg";
 import Linkedin from "/assets/Linkedin.svg";
 import Github from "/assets/Github.svg";
 import Gmail from "/assets/Gmail.svg";
@@ -10,10 +10,10 @@ import Gamejolt from "/assets/Gamejolt.svg";
 const Contact = () => {
     let contactList = [
         ["Discord", "https://discordapp.com/users/304879934630002688", Discord],
-        ["Whatsapp", "https://wa.me/+201062729177", Whatsapp],
+        /*["Whatsapp", "https://wa.me/+201062729177", Whatsapp],*/
         [
             "Linkedin",
-            "https://www.linkedin.com/in/ahmed-mahmoud-13aa50220/",
+            "https://www.linkedin.com/in/ahmed-m-abaza/",
             Linkedin,
         ],
         ["Github", "https://github.com/Tr0ph1c", Github],
@@ -27,12 +27,12 @@ const Contact = () => {
         sm:pt-18"
         >
             <h1 className="text-2xl text-amber-100">Contact</h1>
-            <p className="text-amber-400">
+            <p className="text-amber-400 mt-5">
                 Here are my social accounts, feel free to directly contact me
-                through Discord, Whatsapp, or through my Gmail. I am also active
+                through Discord or Gmail. I am also active
                 on Github and Gamejolt.
             </p>
-            <div className="flex flex-row flex-wrap gap-x-10 w-9/12 h-full m-auto mt-10">
+            <div className="flex flex-row flex-wrap gap-x-10 w-9/12 h-full m-auto">
                 {contactList.map((contact, index) => (
                     <ContactButton
                         title={contact[0]}
